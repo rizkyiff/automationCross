@@ -15,6 +15,7 @@ const browserArgs = (): WebdriverIO.Capabilities => {
                     args: [
                         '--window-size=1366,768',
                         ...(headless ? ['--headless=new', '--disable-gpu'] : []),
+                        ...(process.env.CI === 'true' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []),
                     ],
                 },
             };

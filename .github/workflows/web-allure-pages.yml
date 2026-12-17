@@ -1,0 +1,90 @@
+name: Web Automation & Allure Pages
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - '.agents/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  web-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Setup Java (for Allure CLI)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run Web tests (headless)
+        id: web_test
+        continue-on-error: true
+        env:
+          CI: 'true'
+          HEADLESS: 'true'
+          BROWSER: chrome
+          WEB_BASE_URL: ${{ vars.WEB_BASE_URL || 'https://www.saucedemo.com' }}
+          WEB_USERNAME: ${{ secrets.WEB_USERNAME }}
+          WEB_LOCKED_USERNAME: ${{ secrets.WEB_LOCKED_USERNAME }}
+          WEB_PASSWORD: ${{ secrets.WEB_PASSWORD }}
+          PRACTICE_LOGIN_URL: ${{ vars.PRACTICE_LOGIN_URL || 'https://practicetestautomation.com/practice-test-login/' }}
+          PRACTICE_USERNAME: ${{ secrets.PRACTICE_USERNAME }}
+          PRACTICE_PASSWORD: ${{ secrets.PRACTICE_PASSWORD }}
+        run: npm run test:web:headless
+
+      - name: Fetch previous Allure history from gh-pages
+        if: always()
+        continue-on-error: true
+        run: |
+          git fetch origin gh-pages:gh-pages
+          git worktree add gh-pages-prev gh-pages
+          if [ -d gh-pages-prev/history ] && [ -d allure-results ]; then
+            cp -r gh-pages-prev/history allure-results/history
+          fi
+          git worktree remove --force gh-pages-prev
+
+      - name: Generate Allure report
+        if: always()
+        run: npx allure generate allure-results --clean -o allure-report
+
+      - name: Upload screenshots on failure
+        if: failure() || steps.web_test.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-screenshots
+          path: screenshots/
+          if-no-files-found: ignore
+
+      - name: Deploy Allure report to gh-pages
+        if: always()
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./allure-report
+          keep_files: false
+
+      - name: Fail job if web tests failed
+        if: steps.web_test.outcome == 'failure'
+        run: exit 1

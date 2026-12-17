@@ -46,6 +46,8 @@ cp .env.example .env   # lalu sesuaikan
 | `npm run test:web:headless` | Web headless |
 | `npm run test:android` | Android native (Appium dijalankan otomatis) |
 | `npm run report` | Generate & buka Allure report |
+| `npm run report:generate` | Generate Allure report ke `allure-report/` |
+| `npm run report:publish` | Publish `allure-report/` ke branch `gh-pages` (preserve history) |
 | `npm run typecheck` | Cek tipe TypeScript |
 
 Jalanin satu spec aja: `npx wdio run ./config/wdio.web.conf.ts --spec ./test/specs/web/login.spec.ts`
