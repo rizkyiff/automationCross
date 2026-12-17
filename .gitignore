@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+allure-results/
+allure-report/
+logs/
+screenshots/
+apps/*.apk
+apps/*.aab
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+*.har
