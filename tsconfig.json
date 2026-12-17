@@ -11,5 +11,5 @@
     "allowImportingTsExtensions": true,
     "types": ["node", "@wdio/globals/types", "@wdio/mocha-framework", "@wdio/allure-reporter"]
   },
-  "include": ["config/**/*.ts", "test/**/*.ts"]
+  "include": ["config/**/*.ts", "test/**/*.ts", "vitest.config.ts"]
 }

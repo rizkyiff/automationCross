@@ -82,8 +82,8 @@ Saat mengimplementasikan test di project ini:
 1. **Ikuti Struktur Project**:
    - Config bersama di `config/wdio.shared.conf.ts`; config per platform di `config/wdio.web.conf.ts`, `config/wdio.android.conf.ts`, dan tambahkan `config/wdio.mobile-web.conf.ts` jika Mobile Web dibutuhkan.
    - Page/Screen Objects di `test/pageobjects/{web,mobile-web,android}/` mewarisi `base.page.ts`.
-   - Specs di `test/specs/{web,mobile-web,android}/` (dan `test/specs/api/` bila ada API test).
-   - Helper API client / data factory di `test/helpers/` atau `test/api/` bila mulai dibutuhkan lintas spec.
+   - Specs di `test/specs/{web,mobile-web,android}/` dan API specs di `test/specs/api/*.api.spec.ts` (Vitest + Zod + `allure-vitest`).
+   - API client di `test/api/client.ts` (`ApiClient` berbasis native `fetch`) untuk API testing maupun setup/teardown data lintas spec.
 2. **Prioritas Locator (Anti-Rapuh)**:
    - **Web / Mobile Web**: `data-testid` / `data-test` → ARIA role/label → `id`/`name` unik → CSS semantik → XPath (pilihan terakhir).
    - **Android Native**: Accessibility ID (`~content-desc`) → `resource-id` (`id=...`) → `UiSelector` → XPath (pilihan terakhir).
@@ -101,7 +101,7 @@ Saat mengimplementasikan test di project ini:
 Sebelum menyatakan selesai:
 
 1. Jalankan typecheck: `npm run typecheck`.
-2. Jalankan spec yang dibuat/diubah secara spesifik (`npx wdio run ./config/wdio.<platform>.conf.ts --spec ...`) untuk memastikan lulus nyata (bukan asumsi).
+2. Jalankan spec yang dibuat/diubah secara spesifik (`npx wdio run ./config/wdio.<platform>.conf.ts --spec ...` untuk UI, atau `npx vitest run test/specs/api/<file>.api.spec.ts` untuk API) untuk memastikan lulus nyata (bukan asumsi).
 3. Jika test gagal, lakukan root-cause triage yang jelas: **App Bug** vs **Environment/Network** vs **Test/Locator Flakiness**, lengkap dengan bukti log/screenshot/API response.
 
 ---

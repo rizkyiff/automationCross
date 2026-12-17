@@ -11,6 +11,8 @@
     "test:web:practice:headless": "cross-env HEADLESS=true wdio run ./config/wdio.web.conf.ts --spec ./test/specs/web/practice-login.spec.ts",
     "test:web:practice:smoke": "cross-env HEADLESS=true wdio run ./config/wdio.web.conf.ts --spec ./test/specs/web/practice-login.spec.ts --mochaOpts.grep @smoke",
     "test:android": "wdio run ./config/wdio.android.conf.ts",
+    "test:api": "vitest run",
+    "test:api:watch": "vitest",
     "report": "allure generate allure-results --clean -o allure-report && allure open allure-report",
     "report:generate": "allure generate allure-results --clean -o allure-report",
     "report:publish": "node ./scripts/publish-report.mjs",
@@ -26,9 +28,12 @@
     "@wdio/mocha-framework": "^10.2.0",
     "@wdio/spec-reporter": "^10.2.0",
     "allure-commandline": "^2.46.2",
+    "allure-vitest": "^3.16.0",
     "cross-env": "^10.1.0",
     "dotenv": "^18.0.10",
     "typescript": "^7.0.2",
-    "webdriverio": "^10.2.0"
+    "vitest": "^5.1.2",
+    "webdriverio": "^10.2.0",
+    "zod": "^4.6.7"
   }
 }

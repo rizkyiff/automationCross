@@ -45,6 +45,7 @@ cp .env.example .env   # lalu sesuaikan
 | `npm run test:web` | Web, browser kelihatan |
 | `npm run test:web:headless` | Web headless |
 | `npm run test:android` | Android native (Appium dijalankan otomatis) |
+| `npm run test:api` | API tests (Vitest + Zod, hasil masuk ke Allure) |
 | `npm run report` | Generate & buka Allure report |
 | `npm run report:generate` | Generate Allure report ke `allure-report/` |
 | `npm run report:publish` | Publish `allure-report/` ke branch `gh-pages` (preserve history) |

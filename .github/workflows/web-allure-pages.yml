@@ -37,6 +37,15 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Run API tests
+        id: api_test
+        continue-on-error: true
+        env:
+          API_BASE_URL: ${{ vars.API_BASE_URL || 'https://dummyjson.com' }}
+          API_USERNAME: ${{ secrets.API_USERNAME || 'emilys' }}
+          API_PASSWORD: ${{ secrets.API_PASSWORD || 'emilyspass' }}
+        run: npm run test:api
+
       - name: Run Web tests (headless)
         id: web_test
         continue-on-error: true
@@ -85,6 +94,6 @@ jobs:
           publish_dir: ./allure-report
           keep_files: false
 
-      - name: Fail job if web tests failed
-        if: steps.web_test.outcome == 'failure'
+      - name: Fail job if tests failed
+        if: steps.api_test.outcome == 'failure' || steps.web_test.outcome == 'failure'
         run: exit 1
